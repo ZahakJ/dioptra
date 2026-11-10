@@ -33,7 +33,7 @@ width, at least 0.5 pt; data lines and outlines follow.
 
 The figure check never accepts a line thinner than 0.25 pt, whatever the journal.
 
-Sources, read on 14 October 2026:
+Sources, read on 14 October 2026 and checked again on 9 November 2026:
 
 - Nature: <https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/>,
   <https://www.nature.com/documents/nature-final-artwork.pdf>,

@@ -3,10 +3,10 @@
 //! file types for the journals in docs/manual/src/graphs/journal-figures.md, and the command
 //! that applies one to graphs and layouts.
 //!
-//! Every number comes from the publisher's author guidelines, checked on 2026-10-14; the
-//! URL is beside each entry. Values marked `UNVERIFIED` could not be found on an official
-//! page (the page was unreachable or silent) and are common practice instead; the figure
-//! check treats them like the others.
+//! Every number comes from the publisher's author guidelines, checked on 2026-10-14 and
+//! again on 2026-11-09 where an entry says so; the URL is beside each entry. Values
+//! marked `UNVERIFIED` could not be found on an official page (the page was unreachable or
+//! silent) and are common practice instead; the figure check treats them like the others.
 
 use dioptra_core::api::{Command, Response, Session};
 use dioptra_core::graph::{GraphSpec, LayoutStyle, LetterCase, SizeMm};
@@ -126,6 +126,8 @@ const PRESETS: &[JournalPreset] = &[
     // https://research-figure-guide.nature.com/figures/extended-data-formatting-guidelines/
     //   "Lines and strokes should be set between 0.25 and 1 pt" (Extended Data guide).
     // Main figures are vector (AI, EPS, PDF); photos at least 300 dpi (450 recommended).
+    // Checked 2026-11-09: widths, 1.5 column, height, type 5-7 pt, letters "8 pt bold,
+    //   upright ... a, b, c", lines 0.25-1 pt, preferred files .ai/.eps/.pdf, photos 300 dpi.
     // UNVERIFIED: line-art dpi (1000) and combination dpi (450, the figure guide's export
     // minimum); Nature states no separate values.
     JournalPreset {
@@ -150,8 +152,13 @@ const PRESETS: &[JournalPreset] = &[
     // Cell Press. https://www.cell.com/figureguidelines (page refuses direct fetches; read
     // from search extracts of that URL): 85 / 114 / 174 mm, "use only Arial", about 6-8 pt,
     // line art 1000 dpi, colour 300 dpi, TIFF "please use LZW compression".
-    // UNVERIFIED: maximum height (225 mm), minimum line width (0.25 pt), combination dpi
-    // (500), letter size (8 pt). Panel letters are capitals.
+    // Checked 2026-11-09: cell.com still refuses direct fetches (403), so nothing here is
+    //   read from the page itself. Search extracts of cell.com/figureguidelines give the same
+    //   widths, 6-8 pt, capital panel letters, 300 dpi colour, 500 dpi black-and-white and
+    //   1000 dpi line art, and "line weights ... 0.5-1.5 pt"; another Cell Press page gives a
+    //   maximum figure of 16.5 x 20 cm.
+    // UNVERIFIED: maximum height (225 mm), minimum line width (0.25 pt; the extracts say
+    // 0.5 pt), combination dpi (500), letter size (8 pt). Panel letters are capitals.
     JournalPreset {
         id: "cell",
         name: "Cell Press",
@@ -177,8 +184,13 @@ const PRESETS: &[JournalPreset] = &[
     // https://www.science.org/cms/asset/76887697-528f-4a22-afea-cee904504e76/sciadv_guide_to_preparing_figures_2026.pdf
     //   minimum 6 pt, panel labels 9 pt bold capitals, lines at least 0.28 pt, line art
     //   1200 dpi, greyscale and colour 300 dpi.
-    // UNVERIFIED: maximum height (230 mm), maximum font (none stated), combination dpi
-    // (600), file types.
+    // Checked 2026-11-09: science.org refuses direct fetches (403). The PDF above is the
+    //   Science Advances guide, not Science's. Search extracts of Science's own
+    //   instructions-authors-new-research-articles page say lines "minimum of 0.5 pt at the
+    //   final reduced size" and line art at least 1200 dpi, photos at least 300 dpi.
+    // UNVERIFIED: maximum height (230 mm), maximum font (none stated), minimum line width
+    // (0.28 pt is the Science Advances value), panel letter size (9 pt, idem), combination
+    // dpi (600), file types.
     JournalPreset {
         id: "science",
         name: "Science",
@@ -202,8 +214,10 @@ const PRESETS: &[JournalPreset] = &[
     //   width 6.68 cm to 19.05 cm, height at most 22.23 cm, "Arial, Times, or Symbol font
     //   in 8-12 point", "300-600 dpi", "TIFF or EPS only", "LZW compression is required",
     //   panel labels (A) or (a).
-    // UNVERIFIED: single-column width (132 mm, the PLOS text column), minimum line width
-    // (0.25 pt). PLOS defines no 1.5-column width.
+    // Checked 2026-11-09: as above; single column from "no wider than 5.2 inches (13.2 cm)"
+    //   and "132.0 mm for text column width"; at least 300 dpi, no more than 600 dpi.
+    // UNVERIFIED: minimum line width (0.25 pt; PLOS only suggests lines of 0.2 mm in its
+    // SigmaPlot steps), panel letter size (10 pt). PLOS defines no 1.5-column width.
     JournalPreset {
         id: "plos",
         name: "PLOS",
@@ -226,6 +240,8 @@ const PRESETS: &[JournalPreset] = &[
     // eLife. https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html
     //   "TIFF, JPG, EPS, AI and PDF", 8-bit RGB TIFF, "minimum dpi of 300 and a minimum
     //   physical width size of 10cm", full-width figures "minimum physical width of 20cm".
+    // Checked 2026-11-09: as above; the page states no type size, line width, panel letters
+    //   or height.
     // UNVERIFIED: font sizes (6-12 pt), line width (0.25 pt), panel letter case and size,
     // maximum height (none stated). No 1.5-column width.
     JournalPreset {
@@ -253,6 +269,8 @@ const PRESETS: &[JournalPreset] = &[
     //   caption", Helvetica or Arial, lettering "no smaller than 4.5 points", lines "no
     //   thinner than 0.5 point", "Black and white line art, 1200 dpi / Grayscale art,
     //   600 dpi / Color art, 300 dpi".
+    // Checked 2026-11-09: all of the above. Appendix 2 names no figure file types and no
+    //   combination resolution (colour art is 300 dpi).
     // UNVERIFIED: combination dpi (600), file types (TIFF, PDF, EPS), panel letters.
     JournalPreset {
         id: "acs",
@@ -306,6 +324,9 @@ const PRESETS: &[JournalPreset] = &[
     //   capital letters and numerals at least 2 mm" (Inter capitals are 0.727 em: 2 mm is
     //   7.8 pt text, rounded to 8 pt), lines "at least 0.18 mm (0.5 point)", scans
     //   "preferably 600 dpi or higher", ".ps, .eps .jpg, and .png", subfigures (a), (b).
+    // Checked 2026-11-09: journals.aps.org and its style guide PDF refuse direct fetches
+    //   (403). Search extracts of APS editor letters and Information for Contributors pages
+    //   give a column of 8.6 cm, lettering at least 2 mm and lines at least 0.18 mm.
     // UNVERIFIED: 1.5-column (130 mm) and double-column (178 mm) widths, maximum height
     // (237 mm).
     JournalPreset {
