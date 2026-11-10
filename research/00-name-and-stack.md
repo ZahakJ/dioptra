@@ -5,7 +5,7 @@
 Greek διόπτρα, the sighting instrument described by Hero of Alexandria (1st c. AD) for
 surveying and astronomy: a graduated disc, a sighting bar, levelling screws. It measures
 angles precisely and lets a surveyor lay out straight lines across uneven ground. That is the
-promise here: an instrument for seeing data straight. It sits next to the owner's other
+promise here: an instrument for seeing data straight. It sits next to other
 instrument names (Astrolabe, Gnomon, Horologion).
 
 ### Conflicts checked (2026-10-11)
@@ -37,7 +37,7 @@ the decision is auditable.
 | Import | `csv` (TSV/CSV), `calamine` (xlsx/xls/ods read), `quick-xml` (Prism `.pzfx`), clipboard text via the UI | All pure Rust, wasm-compatible. |
 | Export | `csv`, `rust_xlsxwriter`, own project writer | `rust_xlsxwriter` is pure Rust and documents wasm support. |
 | Project file | `.dioptra` = zip (deflate) of pretty-printed JSON with stable key order; tables stored columnar | Inspectable with `unzip`, diffable after extraction, no Arrow/Parquet dependency in the wasm build; see `docs/FILE-FORMAT.md`. SQLite rejected: not diffable, heavy in wasm. Arrow rejected: binary, large dependency, no benefit at Prism-scale data (a 1,000,000-cell table is 8 MB as f64 and ~4 MB deflated JSON). |
-| Desktop shell | Tauri 2 (webkit2gtk on Linux, WebView2 on Windows, WKWebView on macOS) | The brief; the owner's Loci project already ships this way with a known-good `tauri-action` release workflow. |
+| Desktop shell | Tauri 2 (webkit2gtk on Linux, WebView2 on Windows, WKWebView on macOS) | The brief; Loci already ships this way with a known-good `tauri-action` release workflow. |
 | UI | TypeScript, React 19, zustand, TanStack Virtual, Vite 8, vitest, Playwright (system Chrome) | Known-good in this workspace; virtualised grid with both-axis virtualisation is the critical piece. |
 | Bridge | one JSON `Command` → `Response` dispatcher exposed both as a Tauri command and as a wasm-bindgen export | The UI never knows which backend it runs on; e2e runs the real engine in the browser. |
 | Serialisation | `serde`, `serde_json` with `float_roundtrip` + `preserve_order` | Round-trip exactness for data and stable diffs. |
